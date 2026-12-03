@@ -90,6 +90,8 @@ menu:
         url:           /else/
 #  - title:           DIRECT X
 #    url:             /directxportfolio/
+  - title:             NETWORK
+    url:               /network/
   - title:             OS
     url:               /os/
   - title:             CODING TEST
