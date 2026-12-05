@@ -1,7 +1,7 @@
 ---
 layout: post
 title:  "레이싱 게임으로 한신대 가기 (동기화 오류 3건 개선)"
-date:   2026-12-05 17:35:00 + 0900
+date:   2026-12-05 15:00:00 + 0900
 categories:
   - network
 description: >
@@ -30,7 +30,7 @@ description: >
 오류 1. 타이머 불일치
 </p>
 
-같은 순간에 출발했는데 플레이어마다 타이머 시작 시점이 달라 기록에 오차가 발생하였다. 서버 시간(PhotonNetwork.Time) 기준으로 선택해 모든 플레이어의 시간을 통일하는 방식으로 해결했다.
+같은 순간에 출발했는데 플레이어마다 타이머 시작 시점이 달라 기록에 오차가 발생하였다. 서버 시간(PhotonNetwork.Time) 기준으로 모든 플레이어의 시간을 통일하는 방식으로 해결했다.
 
 <p style = "color:#ed9ece; font-size:20px; font-weight:bold">
 증상
@@ -45,7 +45,7 @@ description: >
 
 카운트다운이 끝나면 각 PC가 본인 프레임 시간(`Time.deltaTime`)을 더해 경과 시간을 따로 계산했다. 로딩이 늦은 PC는 카운트다운도 늦게 끝나므로 타이머 시작도 늦어졌다. 기준 시각을 서로 주고받는 코드가 없었기 때문에 해당 방식으로 차이를 맞출 방법이 없었다.
 
-```c++
+```csharp
 // 수정 전: 각 PC가 본인 시간으로 계산
 void Update()
 {
@@ -59,12 +59,12 @@ void Update()
 해결
 </p>
 
-모든 클라이언트가 동일한 서버 시간(`PhotonNetwork.Time`)을 기준으로 바꿨다.
+모든 클라이언트가 동일한 서버 시간(`PhotonNetwork.Time`)을 기준으로 하도록 바꿨다.
 
 1. 방장의 클라이언트가 출발 시각을 정해 방 속성(Room Custom Properties)에 저장한다.
 2. 모든 클라이언트는 이 값을 받아 `현재 서버 시간 - 출발 시각`으로 경과 시간을 계산한다.
 
-```c++
+```csharp
 // 수정 후: 서버 시간 기준으로 통일
 const string StartKey = "StartTime";
 
@@ -117,7 +117,7 @@ void Update()
 
 각 클라이언트가 `PhotonNetwork.Instantiate`로 자기 차를 만들 때 위치를 랜덤으로 정했다. 두 PC가 서로의 위치를 모른 채 각자 랜덤 값을 뽑기 때문에 같은 자리나 아주 가까운 자리가 나올 수 있었다. 콜라이더가 겹친 상태로 생성되면 물리 엔진이 두 차량을 강하게 밀어내면서 차량이 바닥 아래로 빠지게 된다.
 
-```c++
+```csharp
 // 수정 전: 각자 랜덤 위치에 생성
 Vector3 pos = new Vector3(Random.Range(-5f, 5f), 1f, 0f);
 PhotonNetwork.Instantiate("Car", pos, Quaternion.identity);
@@ -129,7 +129,7 @@ PhotonNetwork.Instantiate("Car", pos, Quaternion.identity);
 
 맵에 시작 지점을 미리 배치하고 입장 순서로 정해진 번호에 맞는 지점에 생성했다. 번호는 모든 클라이언트가 다르게 받아 두 차량이 같은 자리를 받을 수 없다.
 
-```c++
+```csharp
 // 수정 후: 입장 순서별 시작 지점에 생성
 public Transform[] spawnPoints;   // 맵에 미리 배치한 시작 지점
 
@@ -172,9 +172,9 @@ void SpawnMyCar()
 해당 오류에는 두 가지 문제가 겹쳐 있었다.
 
 1. 소유권을 확인하지 않았다. 두 차량이 같은 스크립트를 쓰기 때문에, 아이템 충돌 이벤트가 내 화면에 있는 상대 차량(복제본)에서도 실행됐다.
-2. 태그로 대상을 찾았다. 효과를 줄 차량을 `FindWithTag("Player")`로 찾았는데, 두 차량의 태그가 같아서 먼저 찾은 차량에 효과가 들어갔다. 효과가 들어간 차량이 아이템을 먹은 차 일때도 아닐떄도 있었다.
+2. 태그로 대상을 찾았다. 효과를 줄 차량을 `FindWithTag("Player")`로 찾았는데, 두 차량의 태그가 같아서 먼저 찾은 차량에 효과가 들어갔다. 효과가 들어간 차량이 아이템을 먹은 차일 때도 아닐 때도 있었다.
 
-```c++
+```csharp
 // 수정 전: 누가 먹었는지 확인하지 않고, 태그로 대상을 찾음
 void OnTriggerExit(Collider other)
 {
@@ -198,7 +198,7 @@ IEnumerator Fast()
 1. 충돌 이벤트에서 `photonView.IsMine`으로 내 차량일 때만 아이템을 사용한다.
 2. 효과 대상은 태그 검색 대신 `GetComponent`로 이 스크립트가 붙은 자기 차량을 직접 가져온다.
 
-```c++
+```csharp
 // 수정 후: 내 차량일 때만, 자기 차량에만 적용
 void OnTriggerExit(Collider other)
 {
