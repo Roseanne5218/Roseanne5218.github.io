@@ -1,7 +1,7 @@
 ---
 layout: post
 title:  "레이싱 게임으로 한신대 가기 (동기화 오류 3건 개선)"
-date:   2026-12-05 15:00:00 + 0900
+date:   2026-12-05 15:00:00 +0900
 categories:
   - network
 description: >
