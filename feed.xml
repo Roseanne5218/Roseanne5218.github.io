@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ko"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="/feed.xml" rel="self" type="application/atom+xml" /><link href="/" rel="alternate" type="text/html" hreflang="ko" /><updated>2026-12-05T06:38:20+00:00</updated><id>/feed.xml</id><title type="html">Roseanne</title><subtitle>Hydejack is a boutique Jekyll theme for hackers, nerds, and academics, with a focus on personal sites that are meant to impress.
-</subtitle><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><entry><title type="html">레이싱 게임으로 한신대 가기 (동기화 오류 3건 개선)</title><link href="/network/2026-12-05-network_bug_fix/" rel="alternate" type="text/html" title="레이싱 게임으로 한신대 가기 (동기화 오류 3건 개선)" /><published>2026-12-05T06:00:00+00:00</published><updated>2026-12-05T06:37:30+00:00</updated><id>/network/network_bug_fix</id><content type="html" xml:base="/network/2026-12-05-network_bug_fix/"><![CDATA[<p style="color:#8f7cee; font-size:25px; font-weight:bold">
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ko"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="/feed.xml" rel="self" type="application/atom+xml" /><link href="/" rel="alternate" type="text/html" hreflang="ko" /><updated>2026-12-05T06:56:42+00:00</updated><id>/feed.xml</id><title type="html">Roseanne</title><subtitle>Hydejack is a boutique Jekyll theme for hackers, nerds, and academics, with a focus on personal sites that are meant to impress.
+</subtitle><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><entry><title type="html">레이싱 게임으로 한신대 가기 (동기화 오류 3건 개선)</title><link href="/network/2026-12-05-network_bug_fix/" rel="alternate" type="text/html" title="레이싱 게임으로 한신대 가기 (동기화 오류 3건 개선)" /><published>2026-12-05T06:00:00+00:00</published><updated>2026-12-05T06:56:04+00:00</updated><id>/network/network_bug_fix</id><content type="html" xml:base="/network/2026-12-05-network_bug_fix/"><![CDATA[<p style="color:#8f7cee; font-size:25px; font-weight:bold">
 동기화 오류 발생
 </p>
 
@@ -289,7 +289,7 @@
   <li>멀티플레이에서는 기준이 하나여야 한다는 것을 알았다. 시간은 서버 시간, 위치는 공유된 플레이어 목록처럼 모든 클라이언트가 같은 값을 보는 것을 기준으로 정해야 한다.</li>
   <li>같은 스크립트가 내 화면에 여러 개 있다는 것을 기억해야 한다. 내 화면의 상대 차량도 같은 코드를 실행하므로, 상태를 바꾸는 코드는 항상 IsMine으로 주인을 확인해야 한다.</li>
   <li>싱글에서 잘 되던 코드도 멀티에서는 다시 검증해야 한다. 세 오류 모두 혼자 테스트할 때는 보이지 않았고, 두 PC로 동시에 접속해야 나타났다.</li>
-</ul>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="network" /><summary type="html"><![CDATA[졸업작품 레이싱 게임에서 3건의 동기화 오류 개선 과정]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-12-10-codingtest_138/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-12-10T00:00:00+00:00</published><updated>2026-12-05T06:37:30+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_138</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-12-10-codingtest_138/"><![CDATA[<h2 id="숫자-변환하기">숫자 변환하기</h2>
+</ul>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="network" /><summary type="html"><![CDATA[졸업작품 레이싱 게임에서 3건의 동기화 오류 개선 과정]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-12-10-codingtest_138/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-12-10T00:00:00+00:00</published><updated>2026-12-05T06:56:04+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_138</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-12-10-codingtest_138/"><![CDATA[<h2 id="숫자-변환하기">숫자 변환하기</h2>
 
 <hr />
 
@@ -402,7 +402,7 @@
 <ul>
   <li>DFS를 사용하면 너무 많은 경우를 탐색하기 때문에 시간 초과가 발생, 연산 시간을 줄이기 위해 BFS를 사용</li>
   <li>이전 경우보다 많은 경우를 돌았거나 이전에 나왔던 숫자에서 카운트가 더 많은 경우의 수가 나오면 멈춰서 예외 처리</li>
-</ul>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 154538]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-12-09-codingtest_137/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-12-09T00:00:00+00:00</published><updated>2026-12-05T06:37:30+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_137</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-12-09-codingtest_137/"><![CDATA[<h2 id="스킬트리">스킬트리</h2>
+</ul>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 154538]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-12-09-codingtest_137/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-12-09T00:00:00+00:00</published><updated>2026-12-05T06:56:04+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_137</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-12-09-codingtest_137/"><![CDATA[<h2 id="스킬트리">스킬트리</h2>
 
 <hr />
 
@@ -505,7 +505,7 @@
 
 <p style="color:#ed9ece; font-size:20px; font-weight:bold">
 소요 시간 : 13분 30초
-</p>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 49993]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-11-17-codingtest_136/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-11-17T00:00:00+00:00</published><updated>2026-12-05T06:37:30+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_136</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-11-17-codingtest_136/"><![CDATA[<h2 id="택배상자">택배상자</h2>
+</p>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 49993]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-11-17-codingtest_136/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-11-17T00:00:00+00:00</published><updated>2026-12-05T06:56:04+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_136</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-11-17-codingtest_136/"><![CDATA[<h2 id="택배상자">택배상자</h2>
 
 <hr />
 
@@ -601,7 +601,7 @@
 
 <p style="color:#ed9ece; font-size:20px; font-weight:bold">
 소요 시간 : 50분 30초
-</p>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 131704]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-11-16-codingtest_135/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-11-16T00:00:00+00:00</published><updated>2026-12-05T06:37:30+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_135</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-11-16-codingtest_135/"><![CDATA[<h2 id="땅따먹기">땅따먹기</h2>
+</p>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 131704]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-11-16-codingtest_135/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-11-16T00:00:00+00:00</published><updated>2026-12-05T06:56:04+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_135</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-11-16-codingtest_135/"><![CDATA[<h2 id="땅따먹기">땅따먹기</h2>
 
 <hr />
 
@@ -720,7 +720,7 @@
   <li>이전 경우의 수를 체크하기 위하여 DP(동적 계획법) 사용</li>
   <li>모든 열을 돌아가며 한 가지 열을 기준으로 해당 열을 선택하면 이전 경우에서 고를 수 있는 가장 큰 값을 골라 모든 경우를 구함</li>
   <li>구한 모든 경우 중 가장 큰 경우의 수를 구함</li>
-</ul>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 12913]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-11-15-codingtest_134/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-11-15T00:00:00+00:00</published><updated>2026-12-05T06:37:30+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_134</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-11-15-codingtest_134/"><![CDATA[<h2 id="주식가격">주식가격</h2>
+</ul>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 12913]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-11-15-codingtest_134/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-11-15T00:00:00+00:00</published><updated>2026-12-05T06:56:04+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_134</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-11-15-codingtest_134/"><![CDATA[<h2 id="주식가격">주식가격</h2>
 
 <hr />
 
@@ -799,7 +799,7 @@
 
 <p style="color:#ed9ece; font-size:20px; font-weight:bold">
 소요 시간 : 7분 30초
-</p>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 42584]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-11-11-codingtest_133/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-11-11T00:00:00+00:00</published><updated>2026-12-05T06:37:30+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_133</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-11-11-codingtest_133/"><![CDATA[<h2 id="3차-압축">[3차] 압축</h2>
+</p>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 42584]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-11-11-codingtest_133/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-11-11T00:00:00+00:00</published><updated>2026-12-05T06:56:04+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_133</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-11-11-codingtest_133/"><![CDATA[<h2 id="3차-압축">[3차] 압축</h2>
 
 <hr />
 
@@ -936,7 +936,7 @@
 
 <p style="color:#ed9ece; font-size:20px; font-weight:bold">
 소요 시간 : 35분
-</p>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 17684]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-11-10-codingtest_132/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-11-10T00:00:00+00:00</published><updated>2026-12-05T06:37:30+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_132</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-11-10-codingtest_132/"><![CDATA[<h2 id="3차-n진수-게임">[3차] N진수 게임</h2>
+</p>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 17684]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-11-10-codingtest_132/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-11-10T00:00:00+00:00</published><updated>2026-12-05T06:56:04+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_132</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-11-10-codingtest_132/"><![CDATA[<h2 id="3차-n진수-게임">[3차] N진수 게임</h2>
 
 <hr />
 
@@ -1060,7 +1060,7 @@
 <ul>
   <li>16진수까지의 값을 구하기 위해 문자열 “123456789ABCDEF”을 저장하여 구한 나머지 번지수를 사용</li>
   <li>필요한 숫자의 개수와 참가하는 인원을 기준으로 사용되어야 하는 문자열을 구하여 원하는 순서의 값을 구하여 저장</li>
-</ul>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 17687]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-11-06-codingtest_131/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-11-06T00:00:00+00:00</published><updated>2026-12-05T06:37:30+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_131</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-11-06-codingtest_131/"><![CDATA[<h2 id="더-맵게">더 맵게</h2>
+</ul>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 17687]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-11-06-codingtest_131/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-11-06T00:00:00+00:00</published><updated>2026-12-05T06:56:04+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_131</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-11-06-codingtest_131/"><![CDATA[<h2 id="더-맵게">더 맵게</h2>
 
 <hr />
 
@@ -1170,7 +1170,7 @@ Leo가 가진 음식의 스코빌 지수를 담은 배열 scoville과 원하는 
   <li>연산 속도를 줄이기 위하여 priority 큐 사용</li>
   <li>priority 큐 사용 시 내림차순으로 자동 정렬이 되어 손쉽게 제일 작은 숫자를 구할 수 있음</li>
   <li>제일 작은 숫자 가지고 조건을 확인하며 모든 숫자가 K 이상이 되도록 섞음</li>
-</ul>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 42626]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-10-30-codingtest_130/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-10-30T00:00:00+00:00</published><updated>2026-12-05T06:37:30+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_130</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-10-30-codingtest_130/"><![CDATA[<h2 id="k진수에서-소수-개수-구하기">k진수에서 소수 개수 구하기</h2>
+</ul>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 42626]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-10-30-codingtest_130/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-10-30T00:00:00+00:00</published><updated>2026-12-05T06:56:04+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_130</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-10-30-codingtest_130/"><![CDATA[<h2 id="k진수에서-소수-개수-구하기">k진수에서 소수 개수 구하기</h2>
 
 <hr />
 
