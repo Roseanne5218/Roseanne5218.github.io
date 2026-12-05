@@ -1,5 +1,295 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ko"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="/feed.xml" rel="self" type="application/atom+xml" /><link href="/" rel="alternate" type="text/html" hreflang="ko" /><updated>2026-12-05T06:33:39+00:00</updated><id>/feed.xml</id><title type="html">Roseanne</title><subtitle>Hydejack is a boutique Jekyll theme for hackers, nerds, and academics, with a focus on personal sites that are meant to impress.
-</subtitle><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-12-10-codingtest_138/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-12-10T00:00:00+00:00</published><updated>2026-12-05T06:32:58+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_138</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-12-10-codingtest_138/"><![CDATA[<h2 id="숫자-변환하기">숫자 변환하기</h2>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ko"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="/feed.xml" rel="self" type="application/atom+xml" /><link href="/" rel="alternate" type="text/html" hreflang="ko" /><updated>2026-12-05T06:38:20+00:00</updated><id>/feed.xml</id><title type="html">Roseanne</title><subtitle>Hydejack is a boutique Jekyll theme for hackers, nerds, and academics, with a focus on personal sites that are meant to impress.
+</subtitle><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><entry><title type="html">레이싱 게임으로 한신대 가기 (동기화 오류 3건 개선)</title><link href="/network/2026-12-05-network_bug_fix/" rel="alternate" type="text/html" title="레이싱 게임으로 한신대 가기 (동기화 오류 3건 개선)" /><published>2026-12-05T06:00:00+00:00</published><updated>2026-12-05T06:37:30+00:00</updated><id>/network/network_bug_fix</id><content type="html" xml:base="/network/2026-12-05-network_bug_fix/"><![CDATA[<p style="color:#8f7cee; font-size:25px; font-weight:bold">
+동기화 오류 발생
+</p>
+
+<p>졸업작품으로 만든 멀티플레이 레이싱 게임에서 동기화 오류 3가지가 발생하여 해결했다. 오류는 싱글플레이에서 “개인 PC 기준”으로 작성한 코드를 멀티플레이에서 사용해 발생한 것이다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>항목</th>
+      <th>내용</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>프로젝트</td>
+      <td>레이싱 게임으로 한신대 가기 (졸업작품, 우수논문상)</td>
+    </tr>
+    <tr>
+      <td>기간</td>
+      <td>2023.06.02 ~ 2023.11.03</td>
+    </tr>
+    <tr>
+      <td>인원</td>
+      <td>2명 (멀티 플레이 서버 구축·동기화 담당, UI, 타이머, 순위 판정, 아이템, 사운드, 맵, 코드 통합) - 기여도 50%</td>
+    </tr>
+    <tr>
+      <td>기술</td>
+      <td>Unity, C#, Photon PUN 2, DOTween</td>
+    </tr>
+    <tr>
+      <td>게임 방식</td>
+      <td>실제 도로(병점역 ~ 한신대)를 재현한 맵에서 실시간으로 경주</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><br /></p>
+
+<hr />
+
+<p style="color:#8f7cee; font-size:25px; font-weight:bold">
+오류 1. 타이머 불일치
+</p>
+
+<p>같은 순간에 출발했는데 플레이어마다 타이머 시작 시점이 달라 기록에 오차가 발생하였다. 서버 시간(PhotonNetwork.Time) 기준으로 모든 플레이어의 시간을 통일하는 방식으로 해결했다.</p>
+
+<p style="color:#ed9ece; font-size:20px; font-weight:bold">
+증상
+</p>
+
+<ul>
+  <li>두 플레이어가 동시에 출발해도 화면의 경과 시간이 서로 달랐다.</li>
+  <li>PC 사양이 다르면 차이가 더 커졌다.</li>
+</ul>
+
+<p style="color:#ed9ece; font-size:20px; font-weight:bold">
+원인
+</p>
+
+<p>카운트다운이 끝나면 각 PC가 본인 프레임 시간(<code class="language-plaintext highlighter-rouge">Time.deltaTime</code>)을 더해 경과 시간을 따로 계산했다. 로딩이 늦은 PC는 카운트다운도 늦게 끝나므로 타이머 시작도 늦어졌다. 기준 시각을 서로 주고받는 코드가 없었기 때문에 해당 방식으로 차이를 맞출 방법이 없었다.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 수정 전: 각 PC가 본인 시간으로 계산</span>
+<span class="k">void</span> <span class="nf">Update</span><span class="p">()</span>
+<span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">isRacing</span><span class="p">)</span>
+        <span class="n">elapsed</span> <span class="p">+=</span> <span class="n">Time</span><span class="p">.</span><span class="n">deltaTime</span><span class="p">;</span>   <span class="c1">// PC마다 시작 시점이 다름</span>
+    <span class="n">timerText</span><span class="p">.</span><span class="n">text</span> <span class="p">=</span> <span class="n">elapsed</span><span class="p">.</span><span class="nf">ToString</span><span class="p">(</span><span class="s">"F2"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p style="color:#ed9ece; font-size:20px; font-weight:bold">
+해결
+</p>
+
+<p>모든 클라이언트가 동일한 서버 시간(<code class="language-plaintext highlighter-rouge">PhotonNetwork.Time</code>)을 기준으로 하도록 바꿨다.</p>
+
+<ol>
+  <li>방장의 클라이언트가 출발 시각을 정해 방 속성(Room Custom Properties)에 저장한다.</li>
+  <li>모든 클라이언트는 이 값을 받아 <code class="language-plaintext highlighter-rouge">현재 서버 시간 - 출발 시각</code>으로 경과 시간을 계산한다.</li>
+</ol>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 수정 후: 서버 시간 기준으로 통일</span>
+<span class="k">const</span> <span class="kt">string</span> <span class="n">StartKey</span> <span class="p">=</span> <span class="s">"StartTime"</span><span class="p">;</span>
+
+<span class="k">void</span> <span class="nf">SetStartTime</span><span class="p">()</span>   <span class="c1">// 마스터 클라이언트만 호출</span>
+<span class="p">{</span>
+    <span class="kt">var</span> <span class="n">props</span> <span class="p">=</span> <span class="k">new</span> <span class="n">ExitGames</span><span class="p">.</span><span class="n">Client</span><span class="p">.</span><span class="n">Photon</span><span class="p">.</span><span class="n">Hashtable</span>
+    <span class="p">{</span>
+        <span class="p">{</span> <span class="n">StartKey</span><span class="p">,</span> <span class="n">PhotonNetwork</span><span class="p">.</span><span class="n">Time</span> <span class="p">+</span> <span class="m">5.0</span> <span class="p">}</span>   <span class="c1">// 5초 카운트다운 후 출발</span>
+    <span class="p">};</span>
+    <span class="n">PhotonNetwork</span><span class="p">.</span><span class="n">CurrentRoom</span><span class="p">.</span><span class="nf">SetCustomProperties</span><span class="p">(</span><span class="n">props</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">void</span> <span class="nf">Update</span><span class="p">()</span>
+<span class="p">{</span>
+    <span class="k">if</span> <span class="p">(!</span><span class="n">PhotonNetwork</span><span class="p">.</span><span class="n">CurrentRoom</span><span class="p">.</span><span class="n">CustomProperties</span><span class="p">.</span><span class="nf">TryGetValue</span><span class="p">(</span><span class="n">StartKey</span><span class="p">,</span> <span class="k">out</span> <span class="kt">object</span> <span class="n">v</span><span class="p">))</span>
+        <span class="k">return</span><span class="p">;</span>
+
+    <span class="kt">double</span> <span class="n">elapsed</span> <span class="p">=</span> <span class="n">PhotonNetwork</span><span class="p">.</span><span class="n">Time</span> <span class="p">-</span> <span class="p">(</span><span class="kt">double</span><span class="p">)</span><span class="n">v</span><span class="p">;</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">elapsed</span> <span class="p">&lt;</span> <span class="m">0</span><span class="p">)</span> <span class="k">return</span><span class="p">;</span>                 <span class="c1">// 아직 카운트다운 중</span>
+    <span class="n">timerText</span><span class="p">.</span><span class="n">text</span> <span class="p">=</span> <span class="n">elapsed</span><span class="p">.</span><span class="nf">ToString</span><span class="p">(</span><span class="s">"F2"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p style="color:#ed9ece; font-size:20px; font-weight:bold">
+결과
+</p>
+
+<p>로딩 속도와 관계없이 모든 플레이어가 같은 출발 시각을 기준으로 시간을 잰다. 카운트다운 숫자도 같은 값으로 계산되므로 출발 신호도 함께 맞춰졌다.</p>
+
+<p><br /></p>
+
+<hr />
+
+<p style="color:#8f7cee; font-size:25px; font-weight:bold">
+오류 2. 차량 스폰 위치 오류
+</p>
+
+<p>랜덤 위치에 차량을 생성하다 보니 두 차량이 겹치면서 맵 아래로 묻혔다. 입장 순서대로 번호를 부여하고, 번호별로 정해진 시작 지점에 생성하도록 바꿔 해결했다.</p>
+
+<p style="color:#ed9ece; font-size:20px; font-weight:bold">
+증상
+</p>
+
+<ul>
+  <li>게임이 시작되면 가끔 두 차량이 같은 자리에 겹쳐 생성됐다.</li>
+  <li>겹친 차량은 물리 충돌로 서로 밀어 도로를 뚫고 맵 아래로 묻혔다.</li>
+</ul>
+
+<p style="color:#ed9ece; font-size:20px; font-weight:bold">
+원인
+</p>
+
+<p>각 클라이언트가 <code class="language-plaintext highlighter-rouge">PhotonNetwork.Instantiate</code>로 자기 차를 만들 때 위치를 랜덤으로 정했다. 두 PC가 서로의 위치를 모른 채 각자 랜덤 값을 뽑기 때문에 같은 자리나 아주 가까운 자리가 나올 수 있었다. 콜라이더가 겹친 상태로 생성되면 물리 엔진이 두 차량을 강하게 밀어내면서 차량이 바닥 아래로 빠지게 된다.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 수정 전: 각자 랜덤 위치에 생성</span>
+<span class="n">Vector3</span> <span class="n">pos</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">Vector3</span><span class="p">(</span><span class="n">Random</span><span class="p">.</span><span class="nf">Range</span><span class="p">(-</span><span class="m">5f</span><span class="p">,</span> <span class="m">5f</span><span class="p">),</span> <span class="m">1f</span><span class="p">,</span> <span class="m">0f</span><span class="p">);</span>
+<span class="n">PhotonNetwork</span><span class="p">.</span><span class="nf">Instantiate</span><span class="p">(</span><span class="s">"Car"</span><span class="p">,</span> <span class="n">pos</span><span class="p">,</span> <span class="n">Quaternion</span><span class="p">.</span><span class="n">identity</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p style="color:#ed9ece; font-size:20px; font-weight:bold">
+해결
+</p>
+
+<p>맵에 시작 지점을 미리 배치하고 입장 순서로 정해진 번호에 맞는 지점에 생성했다. 번호는 모든 클라이언트가 다르게 받아 두 차량이 같은 자리를 받을 수 없다.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 수정 후: 입장 순서별 시작 지점에 생성</span>
+<span class="k">public</span> <span class="n">Transform</span><span class="p">[]</span> <span class="n">spawnPoints</span><span class="p">;</span>   <span class="c1">// 맵에 미리 배치한 시작 지점</span>
+
+<span class="k">void</span> <span class="nf">SpawnMyCar</span><span class="p">()</span>
+<span class="p">{</span>
+    <span class="c1">// 플레이어 목록에서 내 순서(0, 1, ...)를 찾음</span>
+    <span class="kt">int</span> <span class="n">index</span> <span class="p">=</span> <span class="n">System</span><span class="p">.</span><span class="n">Array</span><span class="p">.</span><span class="nf">IndexOf</span><span class="p">(</span><span class="n">PhotonNetwork</span><span class="p">.</span><span class="n">PlayerList</span><span class="p">,</span> <span class="n">PhotonNetwork</span><span class="p">.</span><span class="n">LocalPlayer</span><span class="p">);</span>
+    <span class="n">Transform</span> <span class="n">sp</span> <span class="p">=</span> <span class="n">spawnPoints</span><span class="p">[</span><span class="n">index</span> <span class="p">%</span> <span class="n">spawnPoints</span><span class="p">.</span><span class="n">Length</span><span class="p">];</span>
+    <span class="n">PhotonNetwork</span><span class="p">.</span><span class="nf">Instantiate</span><span class="p">(</span><span class="s">"Car"</span><span class="p">,</span> <span class="n">sp</span><span class="p">.</span><span class="n">position</span><span class="p">,</span> <span class="n">sp</span><span class="p">.</span><span class="n">rotation</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p style="color:#ed9ece; font-size:20px; font-weight:bold">
+결과
+</p>
+
+<p>차량이 항상 정해진 시작 지점에 나란히 생성되어 겹침과 맵 아래로 묻히는 현상이 사라졌다. 또한 출발선이 고정되어 두 플레이어가 같은 조건에서 출발할 수 있었다.</p>
+
+<p><br /></p>
+
+<hr />
+
+<p style="color:#8f7cee; font-size:25px; font-weight:bold">
+오류 3. 아이템 효과 공유
+</p>
+
+<p>한 명이 부스트 아이템을 먹었는데 다른 플레이어 차량도 빨라지는 오류가 발생했다. 소유권(<code class="language-plaintext highlighter-rouge">photonView.IsMine</code>)을 확인하고, 태그 검색 대신 자기 차량에만 효과를 적용해 해결했다.</p>
+
+<p style="color:#ed9ece; font-size:20px; font-weight:bold">
+증상
+</p>
+
+<ul>
+  <li>상대가 아이템을 먹었는데 내 차가 빨라졌다.</li>
+  <li>반대로 내가 먹었는데 내 차에는 효과가 없는 경우도 있었다.</li>
+</ul>
+
+<p style="color:#ed9ece; font-size:20px; font-weight:bold">
+원인
+</p>
+
+<p>해당 오류에는 두 가지 문제가 겹쳐 있었다.</p>
+
+<ol>
+  <li>소유권을 확인하지 않았다. 두 차량이 같은 스크립트를 쓰기 때문에, 아이템 충돌 이벤트가 내 화면에 있는 상대 차량(복제본)에서도 실행됐다.</li>
+  <li>태그로 대상을 찾았다. 효과를 줄 차량을 <code class="language-plaintext highlighter-rouge">FindWithTag("Player")</code>로 찾았는데, 두 차량의 태그가 같아서 먼저 찾은 차량에 효과가 들어갔다. 효과가 들어간 차량이 아이템을 먹은 차일 때도 아닐 때도 있었다.</li>
+</ol>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 수정 전: 누가 먹었는지 확인하지 않고, 태그로 대상을 찾음</span>
+<span class="k">void</span> <span class="nf">OnTriggerExit</span><span class="p">(</span><span class="n">Collider</span> <span class="n">other</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="nf">CompareTag</span><span class="p">(</span><span class="s">"item"</span><span class="p">))</span>
+        <span class="nf">StartCoroutine</span><span class="p">(</span><span class="nf">Fast</span><span class="p">());</span>
+<span class="p">}</span>
+
+<span class="n">IEnumerator</span> <span class="nf">Fast</span><span class="p">()</span>
+<span class="p">{</span>
+    <span class="kt">var</span> <span class="n">car</span> <span class="p">=</span> <span class="n">GameObject</span><span class="p">.</span><span class="nf">FindWithTag</span><span class="p">(</span><span class="s">"Player"</span><span class="p">).</span><span class="n">GetComponent</span><span class="p">&lt;</span><span class="n">CarController</span><span class="p">&gt;();</span>
+    <span class="n">car</span><span class="p">.</span><span class="n">num</span> <span class="p">=</span> <span class="k">true</span><span class="p">;</span>                      <span class="c1">// 부스트 ON (최고 속도 증가)</span>
+    <span class="k">yield</span> <span class="k">return</span> <span class="k">new</span> <span class="nf">WaitForSeconds</span><span class="p">(</span><span class="m">3f</span><span class="p">);</span>
+    <span class="n">car</span><span class="p">.</span><span class="n">num</span> <span class="p">=</span> <span class="k">false</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p style="color:#ed9ece; font-size:20px; font-weight:bold">
+해결
+</p>
+
+<ol>
+  <li>충돌 이벤트에서 <code class="language-plaintext highlighter-rouge">photonView.IsMine</code>으로 내 차량일 때만 아이템을 사용한다.</li>
+  <li>효과 대상은 태그 검색 대신 <code class="language-plaintext highlighter-rouge">GetComponent</code>로 이 스크립트가 붙은 자기 차량을 직접 가져온다.</li>
+</ol>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 수정 후: 내 차량일 때만, 자기 차량에만 적용</span>
+<span class="k">void</span> <span class="nf">OnTriggerExit</span><span class="p">(</span><span class="n">Collider</span> <span class="n">other</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="nf">CompareTag</span><span class="p">(</span><span class="s">"item"</span><span class="p">)</span> <span class="p">&amp;&amp;</span> <span class="n">photonView</span><span class="p">.</span><span class="n">IsMine</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">GetComponent</span><span class="p">&lt;</span><span class="n">AudioSource</span><span class="p">&gt;().</span><span class="nf">Play</span><span class="p">();</span>
+        <span class="nf">StartCoroutine</span><span class="p">(</span><span class="nf">Fast</span><span class="p">());</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="n">IEnumerator</span> <span class="nf">Fast</span><span class="p">()</span>
+<span class="p">{</span>
+    <span class="kt">var</span> <span class="n">car</span> <span class="p">=</span> <span class="n">GetComponent</span><span class="p">&lt;</span><span class="n">CarController</span><span class="p">&gt;();</span>   <span class="c1">// 자기 차량</span>
+    <span class="n">car</span><span class="p">.</span><span class="n">num</span> <span class="p">=</span> <span class="k">true</span><span class="p">;</span>
+    <span class="k">yield</span> <span class="k">return</span> <span class="k">new</span> <span class="nf">WaitForSeconds</span><span class="p">(</span><span class="m">3f</span><span class="p">);</span>
+    <span class="n">car</span><span class="p">.</span><span class="n">num</span> <span class="p">=</span> <span class="k">false</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p style="color:#ed9ece; font-size:20px; font-weight:bold">
+결과
+</p>
+
+<p>아이템을 먹은 플레이어의 차량에만 3초 부스트가 적용되었다. 내 차의 속도는 내 PC가 정하고, 상대 화면에는 위치 동기화로 전달되므로 효과가 다른 차량에 적용되지 않는다.</p>
+
+<p><br /></p>
+
+<hr />
+
+<p style="color:#8f7cee; font-size:25px; font-weight:bold">
+정리 및 배운 점
+</p>
+
+<p>세 오류의 공통 원인은 “각 PC가 자기 기준으로 판단한 것”이고, 해결책은 “모두가 같은 기준을 보게 하거나, 누가 판단할지 정하는 것”이었다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>오류</th>
+      <th>원인</th>
+      <th>해결</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>타이머 불일치</td>
+      <td>PC마다 로컬 시간으로 계산</td>
+      <td>서버 시간(PhotonNetwork.Time) 기준 출발 시각 공유</td>
+    </tr>
+    <tr>
+      <td>차량 스폰 위치 오류</td>
+      <td>PC마다 랜덤 위치를 따로 뽑음</td>
+      <td>입장 순서별 고정 시작 지점에 생성</td>
+    </tr>
+    <tr>
+      <td>아이템 효과 공유</td>
+      <td>소유권 미확인, 태그로 대상 검색</td>
+      <td>IsMine 확인 후 자기 차량에만 적용</td>
+    </tr>
+  </tbody>
+</table>
+
+<p style="color:#8f7cee; font-size:25px; font-weight:bold">
+배운 점
+</p>
+
+<ul>
+  <li>멀티플레이에서는 기준이 하나여야 한다는 것을 알았다. 시간은 서버 시간, 위치는 공유된 플레이어 목록처럼 모든 클라이언트가 같은 값을 보는 것을 기준으로 정해야 한다.</li>
+  <li>같은 스크립트가 내 화면에 여러 개 있다는 것을 기억해야 한다. 내 화면의 상대 차량도 같은 코드를 실행하므로, 상태를 바꾸는 코드는 항상 IsMine으로 주인을 확인해야 한다.</li>
+  <li>싱글에서 잘 되던 코드도 멀티에서는 다시 검증해야 한다. 세 오류 모두 혼자 테스트할 때는 보이지 않았고, 두 PC로 동시에 접속해야 나타났다.</li>
+</ul>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="network" /><summary type="html"><![CDATA[졸업작품 레이싱 게임에서 3건의 동기화 오류 개선 과정]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-12-10-codingtest_138/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-12-10T00:00:00+00:00</published><updated>2026-12-05T06:37:30+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_138</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-12-10-codingtest_138/"><![CDATA[<h2 id="숫자-변환하기">숫자 변환하기</h2>
 
 <hr />
 
@@ -112,7 +402,7 @@
 <ul>
   <li>DFS를 사용하면 너무 많은 경우를 탐색하기 때문에 시간 초과가 발생, 연산 시간을 줄이기 위해 BFS를 사용</li>
   <li>이전 경우보다 많은 경우를 돌았거나 이전에 나왔던 숫자에서 카운트가 더 많은 경우의 수가 나오면 멈춰서 예외 처리</li>
-</ul>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 154538]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-12-09-codingtest_137/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-12-09T00:00:00+00:00</published><updated>2026-12-05T06:32:58+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_137</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-12-09-codingtest_137/"><![CDATA[<h2 id="스킬트리">스킬트리</h2>
+</ul>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 154538]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-12-09-codingtest_137/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-12-09T00:00:00+00:00</published><updated>2026-12-05T06:37:30+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_137</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-12-09-codingtest_137/"><![CDATA[<h2 id="스킬트리">스킬트리</h2>
 
 <hr />
 
@@ -215,7 +505,7 @@
 
 <p style="color:#ed9ece; font-size:20px; font-weight:bold">
 소요 시간 : 13분 30초
-</p>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 49993]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-11-17-codingtest_136/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-11-17T00:00:00+00:00</published><updated>2026-12-05T06:32:58+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_136</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-11-17-codingtest_136/"><![CDATA[<h2 id="택배상자">택배상자</h2>
+</p>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 49993]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-11-17-codingtest_136/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-11-17T00:00:00+00:00</published><updated>2026-12-05T06:37:30+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_136</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-11-17-codingtest_136/"><![CDATA[<h2 id="택배상자">택배상자</h2>
 
 <hr />
 
@@ -311,7 +601,7 @@
 
 <p style="color:#ed9ece; font-size:20px; font-weight:bold">
 소요 시간 : 50분 30초
-</p>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 131704]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-11-16-codingtest_135/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-11-16T00:00:00+00:00</published><updated>2026-12-05T06:32:58+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_135</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-11-16-codingtest_135/"><![CDATA[<h2 id="땅따먹기">땅따먹기</h2>
+</p>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 131704]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-11-16-codingtest_135/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-11-16T00:00:00+00:00</published><updated>2026-12-05T06:37:30+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_135</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-11-16-codingtest_135/"><![CDATA[<h2 id="땅따먹기">땅따먹기</h2>
 
 <hr />
 
@@ -430,7 +720,7 @@
   <li>이전 경우의 수를 체크하기 위하여 DP(동적 계획법) 사용</li>
   <li>모든 열을 돌아가며 한 가지 열을 기준으로 해당 열을 선택하면 이전 경우에서 고를 수 있는 가장 큰 값을 골라 모든 경우를 구함</li>
   <li>구한 모든 경우 중 가장 큰 경우의 수를 구함</li>
-</ul>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 12913]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-11-15-codingtest_134/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-11-15T00:00:00+00:00</published><updated>2026-12-05T06:32:58+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_134</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-11-15-codingtest_134/"><![CDATA[<h2 id="주식가격">주식가격</h2>
+</ul>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 12913]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-11-15-codingtest_134/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-11-15T00:00:00+00:00</published><updated>2026-12-05T06:37:30+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_134</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-11-15-codingtest_134/"><![CDATA[<h2 id="주식가격">주식가격</h2>
 
 <hr />
 
@@ -509,7 +799,7 @@
 
 <p style="color:#ed9ece; font-size:20px; font-weight:bold">
 소요 시간 : 7분 30초
-</p>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 42584]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-11-11-codingtest_133/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-11-11T00:00:00+00:00</published><updated>2026-12-05T06:32:58+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_133</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-11-11-codingtest_133/"><![CDATA[<h2 id="3차-압축">[3차] 압축</h2>
+</p>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 42584]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-11-11-codingtest_133/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-11-11T00:00:00+00:00</published><updated>2026-12-05T06:37:30+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_133</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-11-11-codingtest_133/"><![CDATA[<h2 id="3차-압축">[3차] 압축</h2>
 
 <hr />
 
@@ -646,7 +936,7 @@
 
 <p style="color:#ed9ece; font-size:20px; font-weight:bold">
 소요 시간 : 35분
-</p>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 17684]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-11-10-codingtest_132/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-11-10T00:00:00+00:00</published><updated>2026-12-05T06:32:58+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_132</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-11-10-codingtest_132/"><![CDATA[<h2 id="3차-n진수-게임">[3차] N진수 게임</h2>
+</p>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 17684]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-11-10-codingtest_132/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-11-10T00:00:00+00:00</published><updated>2026-12-05T06:37:30+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_132</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-11-10-codingtest_132/"><![CDATA[<h2 id="3차-n진수-게임">[3차] N진수 게임</h2>
 
 <hr />
 
@@ -770,7 +1060,7 @@
 <ul>
   <li>16진수까지의 값을 구하기 위해 문자열 “123456789ABCDEF”을 저장하여 구한 나머지 번지수를 사용</li>
   <li>필요한 숫자의 개수와 참가하는 인원을 기준으로 사용되어야 하는 문자열을 구하여 원하는 순서의 값을 구하여 저장</li>
-</ul>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 17687]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-11-06-codingtest_131/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-11-06T00:00:00+00:00</published><updated>2026-12-05T06:32:58+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_131</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-11-06-codingtest_131/"><![CDATA[<h2 id="더-맵게">더 맵게</h2>
+</ul>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 17687]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-11-06-codingtest_131/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-11-06T00:00:00+00:00</published><updated>2026-12-05T06:37:30+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_131</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-11-06-codingtest_131/"><![CDATA[<h2 id="더-맵게">더 맵게</h2>
 
 <hr />
 
@@ -880,7 +1170,7 @@ Leo가 가진 음식의 스코빌 지수를 담은 배열 scoville과 원하는 
   <li>연산 속도를 줄이기 위하여 priority 큐 사용</li>
   <li>priority 큐 사용 시 내림차순으로 자동 정렬이 되어 손쉽게 제일 작은 숫자를 구할 수 있음</li>
   <li>제일 작은 숫자 가지고 조건을 확인하며 모든 숫자가 K 이상이 되도록 섞음</li>
-</ul>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 42626]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-10-30-codingtest_130/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-10-30T00:00:00+00:00</published><updated>2026-12-05T06:32:58+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_130</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-10-30-codingtest_130/"><![CDATA[<h2 id="k진수에서-소수-개수-구하기">k진수에서 소수 개수 구하기</h2>
+</ul>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 42626]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-10-30-codingtest_130/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-10-30T00:00:00+00:00</published><updated>2026-12-05T06:37:30+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_130</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-10-30-codingtest_130/"><![CDATA[<h2 id="k진수에서-소수-개수-구하기">k진수에서 소수 개수 구하기</h2>
 
 <hr />
 
@@ -1007,98 +1297,4 @@ Leo가 가진 음식의 스코빌 지수를 담은 배열 scoville과 원하는 
 
 <p style="color:#ed9ece; font-size:20px; font-weight:bold">
 소요 시간 : 50분
-</p>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 92335]]></summary></entry><entry><title type="html">CODING TEST</title><link href="/codingtest/programmers/lv.2/2025-10-28-codingtest_129/" rel="alternate" type="text/html" title="CODING TEST" /><published>2025-10-28T00:00:00+00:00</published><updated>2026-12-05T06:32:58+00:00</updated><id>/codingtest/programmers/lv.2/codingtest_129</id><content type="html" xml:base="/codingtest/programmers/lv.2/2025-10-28-codingtest_129/"><![CDATA[<h2 id="모음사전">모음사전</h2>
-
-<hr />
-
-<p style="color:#8f7cee; font-size:25px; font-weight:bold">
-문제 설명
-</p>
-
-<p>사전에 알파벳 모음 ‘A’, ‘E’, ‘I’, ‘O’, ‘U’만을 사용하여 만들 수 있는, 길이 5 이하의 모든 단어가 수록되어 있습니다. 사전에서 첫 번째 단어는 “A”이고, 그다음은 “AA”이며, 마지막 단어는 “UUUUU”입니다.</p>
-
-<p>단어 하나 word가 매개변수로 주어질 때, 이 단어가 사전에서 몇 번째 단어인지 return 하도록 solution 함수를 완성해주세요.</p>
-
-<hr />
-
-<p style="color:#8f7cee; font-size:25px; font-weight:bold">
-제한사항
-</p>
-
-<ul>
-  <li>word의 길이는 1 이상 5 이하입니다.</li>
-  <li>word는 알파벳 대문자 ‘A’, ‘E’, ‘I’, ‘O’, ‘U’로만 이루어져 있습니다.</li>
-</ul>
-
-<hr />
-
-<p style="color:#8f7cee; font-size:25px; font-weight:bold">
-입출력 예
-</p>
-
-<p><img src="/assets/img/codingtest/84512.png" width="200" height="200" /></p>
-
-<p>입출력 예 #1</p>
-<ul>
-  <li>사전에서 첫 번째 단어는 “A”이고, 그다음은 “AA”, “AAA”, “AAAA”, “AAAAA”, “AAAAE”, … 와 같습니다. “AAAAE”는 사전에서 6번째 단어입니다.</li>
-</ul>
-
-<p>입출력 예 #2</p>
-<ul>
-  <li>“AAAE”는 “A”, “AA”, “AAA”, “AAAA”, “AAAAA”, “AAAAE”, “AAAAI”, “AAAAO”, “AAAAU”의 다음인 10번째 단어입니다.</li>
-</ul>
-
-<p>입출력 예 #3</p>
-<ul>
-  <li>“I”는 1563번째 단어입니다.</li>
-</ul>
-
-<p>입출력 예 #4</p>
-<ul>
-  <li>“EIO”는 1189번째 단어입니다.</li>
-</ul>
-
-<hr />
-
-<p style="color:#8f7cee; font-size:25px; font-weight:bold">
-작성 내용
-</p>
-
-<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">#include</span> <span class="cpf">&lt;string&gt;</span><span class="cp">
-#include</span> <span class="cpf">&lt;vector&gt;</span><span class="cp">
-</span>
-<span class="k">using</span> <span class="k">namespace</span> <span class="n">std</span><span class="p">;</span>
-
-<span class="kt">int</span> <span class="nf">solution</span><span class="p">(</span><span class="n">string</span> <span class="n">word</span><span class="p">)</span> <span class="p">{</span>
-    <span class="kt">int</span> <span class="n">answer</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
-    
-    <span class="n">string</span> <span class="n">str</span> <span class="o">=</span> <span class="s">"AEIOU"</span><span class="p">;</span>
-    <span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span> <span class="n">weight</span><span class="p">{</span><span class="mi">781</span><span class="p">,</span> <span class="mi">156</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="p">};</span>
-    
-    <span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;</span><span class="n">word</span><span class="p">.</span><span class="n">size</span><span class="p">();</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span>
-    <span class="p">{</span>
-        <span class="kt">int</span> <span class="n">idx</span> <span class="o">=</span> <span class="n">str</span><span class="p">.</span><span class="n">find</span><span class="p">(</span><span class="n">word</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
-        <span class="n">answer</span> <span class="o">+=</span> <span class="n">idx</span> <span class="o">*</span> <span class="n">weight</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
-    <span class="p">}</span>
-    
-    <span class="k">return</span> <span class="n">answer</span><span class="p">;</span>
-<span class="p">}</span>
-</code></pre></div></div>
-
-<hr />
-
-<p style="color:#ed9ece; font-size:20px; font-weight:bold">
-정답 여부 X
-</p>
-
-<p style="color:#ed9ece; font-size:20px; font-weight:bold">
-소요 시간 : 20분
-</p>
-
-<p style="color:#ed9ece; font-size:20px; font-weight:bold">
-문제 소감
-</p>
-
-<ul>
-  <li>빠른 연산을 하기 위하여 하나하나 탐색하는 것이 아닌 가중치를 이용해 순서를 더함</li>
-</ul>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 84512]]></summary></entry></feed>
+</p>]]></content><author><name>Roseanne5218</name><email>Roseanne5218@gmail.com</email></author><category term="codingtest" /><category term="programmers" /><category term="Lv.2" /><summary type="html"><![CDATA[Programmers - 92335]]></summary></entry></feed>
